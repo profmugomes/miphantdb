@@ -17,7 +17,6 @@ Ideal para projetos que precisam de **produtividade**, **performance**, **CLIs**
 * Construção dinâmica de `WHERE`, `ORDER BY` e `LIMIT`
 * Criação e alteração de tabelas via código
 * Suporte a `INNER JOIN`
-* Modo **sandbox** para debug
 * Zero dependências externas
 * Compatível com **PHP 8.4 ou superior**
 
@@ -28,12 +27,12 @@ Ideal para projetos que precisam de **produtividade**, **performance**, **CLIs**
 ### Via Composer (recomendado)
 
 ```bash
-composer require bluiceoficial/miphantdb
+composer require profmugomes/miphantdb
 ```
 
 ### Manual
 
-Copie os arquivos da pasta `MiPhantDB` para o seu projeto e utilize o `include_once` para adicionar as classes como database, select, insert, update, delete, table.
+Copie os arquivos da pasta `MiPhantDB` para o seu projeto e utilize o `require_once` para adicionar as classes como database, select, insert, update, delete, table.
 
 ---
 
@@ -105,8 +104,8 @@ $insert = new insert($dbConfig);
 $insert->table('users')
     ->add('name', '?')
     ->add('email', '?')
-    ->prepared('Murilo', 's')
-    ->prepared('murilo@email.com', 's')
+    ->prepared('Exemplo', 's')
+    ->prepared('exemplo@email.com', 's')
     ->insert();
 
 $id = $insert->idinsert();
@@ -236,27 +235,40 @@ $select->close();
 
 ## 👤 Autor
 
-**Murilo Gomes Julio**
+**Murilo Gomes**
 
-🔗 [https://www.bluice.com.br](https://www.bluice.com.br)
+🔗 [https://www.profmugomes.com.br](https://www.profmugomes.com.br)
 
-📺 [https://youtube.com/@bluiceoficial](https://youtube.com/@bluiceoficial)
+📺 [https://youtube.com/@profmugomes](https://youtube.com/@profmugomes)
 
 ---
 
 ## 🤝 Support
 
-* GitHub Sponsors: [https://github.com/sponsors/bluiceoficial](https://github.com/sponsors/bluiceoficial)
-* Apoie o projeto: [https://www.bluice.com.br/apoie/](https://www.bluice.com.br/apoie/)
+* GitHub Sponsors: [https://github.com/sponsors/profmugomes](https://github.com/sponsors/profmugomes)
 
----
+## License
 
-## 📜 License
+Copyright (c) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved.
 
-The MiPhantDB is provided under:
+This project is licensed under the PolyForm Perimeter License 1.0.1.
 
-[SPDX-License-Identifier: LGPL-2.1-only](https://github.com/bluiceoficial/miphantdb/blob/main/LICENSE)
+### Summary
 
-Beign under the terms of the GNU Lesser General Public License version 2.1 only.
+This software is available for commercial and noncommercial use, subject to the terms of the PolyForm Perimeter License 1.0.1.
 
-All contributions to the MiPhantDB are subject to this license.
+You may:
+
+* ✔ Use the software for commercial and noncommercial purposes.
+* ✔ Inspect and study the source code.
+* ✔ Modify the software.
+* ✔ Create derivative works based on the software.
+* ✔ Redistribute the software and permitted modifications.
+
+You may not:
+
+* ✖ Provide a product that competes with the software.
+
+See the full license terms at LICENSE.md.
+
+This summary is provided for convenience only and does not replace or modify the full license terms.

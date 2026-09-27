@@ -1,10 +1,19 @@
 {
-    "name": "bluiceoficial/miphantdb",
-    "version": "4.1.0",
-    "description": "Biblioteca para trabalhar com Banco de Dados MariaDB.",
-    "license": "LGPL-2.1-only",
+    "name": "profmugomes/miphantdb",
+    "version": "5.0.0",
+    "description": "Biblioteca para trabalhar com Banco de Dados MySQL/MariaDB.",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Murilo Gomes",
+            "email": "profmugomes@gmail.com",
+            "homepage": "https://www.profmugomes.com.br"
+        }
+    ],
+    "license": "proprietary",
     "_comment": [
-        "Copyright (C) 2025-2026 Murilo Gomes Julio"
+        "PolyForm Perimeter License 1.0.1",
+        "Copyright (C) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved."
     ],
     "autoload": {
         "psr-4": {
