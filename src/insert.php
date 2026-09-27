@@ -1,8 +1,10 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDB;
 
@@ -10,7 +12,7 @@ class insert extends database
 {
     private array $sInsert = [];
 
-    public function add(string $name, string $value = '?')
+    public function add(string $name, string $value = '?'):self
     {
         $this->sInsert[] = [
             'coluna' => $name,
@@ -19,7 +21,7 @@ class insert extends database
         return $this;
     }
 
-    public function insert()
+    public function insert():self
     {
         try {
             $colunas = '';
@@ -55,13 +57,13 @@ class insert extends database
             $this->sInsert = [];
             $this->sPreparado = [];
         } catch (\mysqli_sql_exception $ex) {
-            $this->log($ex);
+            error_log($ex->__toString());
         } finally {
             return $this;
         }
     }
 
-    public function idinsert()
+    public function idinsert():string|int
     {
         return mysqli_insert_id($this->sConecta);
     }

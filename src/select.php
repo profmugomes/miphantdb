@@ -1,12 +1,12 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDB;
-
-use Deprecated;
 
 class select extends database
 {
@@ -15,13 +15,13 @@ class select extends database
 
     private array $sRows = [];
 
-    public function disableSQLCache()
+    public function disableSQLCache():self
     {
         $this->sDesativarSQLCache = true;
         return $this;
     }
 
-    public function innerJoin(string $name)
+    public function innerJoin(string $name):self
     {
         if ($this->sDisablePrefix || empty($this->sPrefix)) {
             $this->sTabelas[] = ' INNER JOIN ' . $name;
@@ -32,7 +32,7 @@ class select extends database
         return $this;
     }
 
-    public function column(string $name, string $apelido = '')
+    public function column(string $name, string $apelido = ''):self
     {
         if ($this->sDisablePrefix || empty($this->sPrefix)) {
             $this->sColunas[] = (empty($apelido)) ? $name : sprintf('%s AS %s', $name, $apelido);
@@ -43,12 +43,12 @@ class select extends database
         return $this;
     }
 
-    private function getColunas()
+    private function getColunas():string
     {
         return implode(', ', $this->sColunas);
     }
 
-    public function select()
+    public function select():self
     {
         try {
             $txt = 'SELECT ';
@@ -79,13 +79,13 @@ class select extends database
                 }
             }
         } catch (\mysqli_sql_exception | \Exception $ex) {
-            $this->log($ex);
+            error_log($ex->__toString());
         } finally {
             return $this;
         }
     }
 
-    public function execute()
+    public function execute():void
     {
         mysqli_stmt_execute($this->sResult);
     }
@@ -95,15 +95,9 @@ class select extends database
         return (empty($this->sPreparado)) ? mysqli_num_rows($this->sResult) : mysqli_num_rows($this->sQuery);
     }
 
-    public function getResult()
+    public function getResult():void
     {
         $this->sQuery = mysqli_stmt_get_result($this->sResult);
-    }
-
-    #[Deprecated(reason: 'replaced by fetchArray due to the emergence of the fetchAssoc method.', '4.1.0')]
-    public function fetch(): array|false|null
-    {
-        return (empty($this->sPreparado)) ? mysqli_fetch_array($this->sResult, MYSQLI_ASSOC) : mysqli_fetch_array($this->sQuery, MYSQLI_ASSOC);
     }
 
     public function fetchArray(int $mode = MYSQLI_ASSOC):array|false|null {
@@ -118,7 +112,7 @@ class select extends database
         return (empty($this->sPreparado)) ? mysqli_fetch_all($this->sResult, MYSQLI_ASSOC) : mysqli_fetch_all($this->sQuery, MYSQLI_ASSOC);
     }
 
-    public function rows(array $rows)
+    public function rows(array $rows):void
     {
         $this->sRows = $rows;
     }

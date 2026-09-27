@@ -1,8 +1,10 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDB;
 
@@ -27,28 +29,24 @@ class database
     protected bool $sSemIgual = false;
     protected string $sAndOr = ' AND ';
 
-    private bool $sSandbox = false;
-
-    public function __construct(array $db, bool $sandbox = false)
+    public function __construct(array $db)
     {
         try {
-            $this->sSandbox = $sandbox;
             $this->sConecta = mysqli_connect($db['server'], $db['username'], $db['password'], $db['database']);
             if (mysqli_connect_errno()) {
                 throw new \Exception(mysqli_connect_error());
             }
         } catch (\mysqli_sql_exception | \Exception $ex) {
-            echo 'Não foi possível realizar a conexão com o banco de dados!';
-            $this->log($ex->__toString());
+            error_log($ex->__toString());
         }
     }
 
-    public function charset(string $value)
+    public function charset(string $value):void
     {
         $this->sCharset = $value;
     }
 
-    public function commit(int $flags = 0, ?string $name = null) {
+    public function commit(int $flags = 0, ?string $name = null):bool {
         return mysqli_commit($this->sConecta, $flags, $name);
     }
 
@@ -61,25 +59,25 @@ class database
         return mysqli_multi_query($this->sConecta, $sql);
     }
 
-    public function prefix(string $name)
+    public function prefix(string $name):self
     {
         $this->sPrefix = $name;
         return $this;
     }
 
-    public function disablePrefix()
+    public function disablePrefix():self
     {
         $this->sDisablePrefix = true;
         return $this;
     }
 
-    public function table(string $name)
+    public function table(string $name):self
     {
         $this->sTabelas[] = (empty($this->sPrefix)) ? $name : $this->sPrefix . $name;
         return $this;
     }
 
-    public function whereColumn(string $column1, string $column2)
+    public function whereColumn(string $column1, string $column2):self
     {
         if (empty($this->sWhere)) {
             if ($this->sDisablePrefix || empty($this->sPrefix)) {
@@ -101,7 +99,7 @@ class database
         return $this;
     }
 
-    public function where(string $name, string $value = '?')
+    public function where(string $name, string $value = '?'):self
     {
         $txtAspas = "'";
         $txtIgual = '=';
@@ -136,73 +134,69 @@ class database
         return $this;
     }
 
-    public function semAspas()
+    public function semAspas():self
     {
         $this->sSemAspas = true;
         return $this;
     }
 
-    public function semIgual()
+    public function semIgual():self
     {
         $this->sSemIgual = true;
         return $this;
     }
 
-    public function and()
+    public function and():self
     {
         $this->sAndOr = ' AND ';
         return $this;
     }
 
-    public function or()
+    public function or():self
     {
         $this->sAndOr = ' OR ';
         return $this;
     }
 
-    public function andNot()
+    public function andNot():self
     {
         $this->sAndOr = ' AND NOT ';
         return $this;
     }
 
-    public function orNot()
+    public function orNot():self
     {
         $this->sAndOr = ' OR NOT ';
         return $this;
     }
 
-    public function whereCustom(string $sql)
+    public function whereCustom(string $sql):self
     {
         $this->sWhere[] = $sql;
         return $this;
     }
 
-    public function orderby(string $name, bool $crescent = true)
+    public function orderby(string $name, bool $crescent = true):self
     {
         $this->sOrderBy[] = ($crescent) ? "$name ASC" : "$name DESC";
         return $this;
     }
 
-    public function limit(int $page, int $registermax)
+    public function limit(int $page, int $registermax):self
     {
         $this->sLimit = sprintf('%s,%s', $page, $registermax);
         return $this;
     }
 
-    public function prepared(string $value, string $type = 's')
+    public function prepared(string $value, string $type = 's'):self
     {
         $this->sPreparado[] = [$type, $value];
         return $this;
     }
 
-    protected function getTable()
+    protected function getTable():string
     {
-        if (count($this->sTabelas) > 1) {
-            return implode('', $this->sTabelas);
-        } else {
-            return $this->sTabelas[0];
-        }
+        return (count($this->sTabelas) > 1) ? implode('', $this->sTabelas) : $this->sTabelas[0];
     }
 
     protected function getWhere(): string
@@ -220,32 +214,15 @@ class database
 
     protected function getOrderBy(): string
     {
-        if (empty($this->sOrderBy)) {
-            return '';
-        } else {
-            return ' ORDER BY ' . implode(', ', $this->sOrderBy);
-        }
+        return (empty($this->sOrderBy)) ? '' : ' ORDER BY ' . implode(', ', $this->sOrderBy);
     }
 
     protected function getLimit(): string
     {
-        if (empty($this->sLimit)) {
-            return '';
-        } else {
-            return ' LIMIT ' . $this->sLimit;
-        }
+        return (empty($this->sLimit)) ? '' : ' LIMIT ' . $this->sLimit;
     }
 
-    protected function log(string $message)
-    {
-        if ($this->sSandbox) {
-            echo $message;
-        } else {
-            error_log($message);
-        }
-    }
-
-    public function close()
+    public function close():void
     {
         if (empty($this->sPreparado)) {
             if ($this->sFechaResult) {

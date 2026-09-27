@@ -1,8 +1,10 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDB;
 
@@ -26,7 +28,7 @@ class table extends database
     private bool $ctDefaultValueZero = false;
     private string $ctAfter = '';
 
-    private function clean()
+    private function clean():void
     {
         $this->ctInt = false;
         $this->ctLongText = false;
@@ -44,97 +46,97 @@ class table extends database
         $this->ctDefaultValueZero = false;
     }
 
-    public function cleanAll()
+    public function cleanAll():void
     {
         $this->clean();
         $this->sCreateColumns = [];
         $this->sTabelas = [];
     }
 
-    public function int()
+    public function int():self
     {
         $this->ctInt = true;
         return $this;
     }
 
-    public function longtext()
+    public function longtext():self
     {
         $this->ctLongText = true;
         return $this;
     }
 
-    public function mediumtext()
+    public function mediumtext():self
     {
         $this->ctMediumText = true;
         return $this;
     }
 
-    public function text()
+    public function text():self
     {
         $this->ctText = true;
         return $this;
     }
 
-    public function datetime() {
+    public function datetime():self {
         $this->ctDateTime = true;
         return $this;
     }
 
-    public function null()
+    public function null():self
     {
         $this->ctNull = true;
         return $this;
     }
 
-    public function autoIncrement()
+    public function autoIncrement():self
     {
         $this->ctAutoIncrement = true;
         return $this;
     }
 
-    public function primaryKey()
+    public function primaryKey():self
     {
         $this->ctPrimaryKey = true;
         return $this;
     }
 
-    public function varcharSize(int $value = 45)
+    public function varcharSize(int $value = 45):self
     {
         $this->ctTamanho = $value;
         return $this;
     }
 
-    public function intSize(int $value = 45)
+    public function intSize(int $value = 45):self
     {
         $this->ciTamanho = $value;
         return $this;
     }
 
-    public function defaultValue(string $value)
+    public function defaultValue(string $value):self
     {
         $this->ctDefaultValue = $value;
         return $this;
     }
 
-    public function defaultValueZero()
+    public function defaultValueZero():self
     {
         $this->ctDefaultValueZero = true;
         return $this;
     }
 
-    public function after(string $value)
+    public function after(string $value):self
     {
         $this->ctAfter = $value;
         return $this;
     }
 
-    public function engine(string $name)
+    public function engine(string $name):self
     {
         $this->sEngine = $name;
         return $this;
     }
 
-    public function add(string $name)
+    public function add(string $name):self
     {
         $sql = $name;
         if ($this->ctLongText) {
@@ -176,7 +178,7 @@ class table extends database
         return $this;
     }
 
-    public function create()
+    public function create():self
     {
         try {
             $columns = '';
@@ -191,15 +193,15 @@ class table extends database
             $this->sFechaResult = false;
             $this->cleanAll();
         } catch (\mysqli_sql_exception $ex) {
-            $this->log($ex);
+            error_log($ex->__toString());
         } finally {
             return $this;
         }
     }
 
-    const ALTER_ADD = 'add';
-    const ALTER_MODIFY = 'modify';
-    public function alter(string $type = 'add')
+    public const ALTER_ADD = 'add';
+    public const ALTER_MODIFY = 'modify';
+    public function alter(string $type = 'add'):void
     {
         try {
             $columns = '';
@@ -220,7 +222,7 @@ class table extends database
             $this->sFechaResult = false;
             $this->cleanAll();
         } catch (\mysqli_sql_exception $ex) {
-            $this->log($ex);
+            error_log($ex->__toString());
         }
     }
 
@@ -237,7 +239,7 @@ class table extends database
                 mysqli_free_result($this->sResult);
             }
         } catch (\mysqli_sql_exception $ex) {
-            $this->log($ex);
+            error_log($ex->__toString());
         } finally {
             return $txt;
         }

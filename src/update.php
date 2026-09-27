@@ -1,8 +1,10 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDB;
 
@@ -10,13 +12,13 @@ class update extends database
 {
     private array $sUpdate = [];
 
-    public function add(string $name, string $value = '?')
+    public function add(string $name, string $value = '?'):self
     {
         $this->sUpdate[] = ['coluna' => $name, 'valor' => $value];
         return $this;
     }
 
-    public function update() {
+    public function update():self {
         try {
             $valores = '';
             foreach ($this->sUpdate as $row) {
@@ -53,7 +55,7 @@ class update extends database
             $this->sUpdate = [];
             $this->sPreparado = [];
         } catch (\mysqli_sql_exception $ex) {
-            $this->log($ex);
+            error_log($ex->__toString());
         } finally {
             return $this;
         }

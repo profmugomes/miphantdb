@@ -1,14 +1,16 @@
 <?php
-// Copyright (C) 2025-2026 Murilo Gomes Julio
-// SPDX-License-Identifier: LGPL-2.1-only
+// Copyright (c) 2025-2026 Murilo Gomes <profmugomes.com.br>. All Rights Reserved. (https://profmugomes.com.br)
 
-// Site: https://www.bluice.com.br
+// Licensed under the PolyForm Perimeter License 1.0.1.
+// See LICENSE.md for details.
+
+declare(strict_types=1);
 
 namespace MiPhantDB;
 
 class delete extends database
 {
-    public function delete()
+    public function delete():self
     {
         try {
             $txt = 'DELETE FROM ' . $this->getTable();
@@ -34,7 +36,7 @@ class delete extends database
 
             $this->sFechaResult = false;
         } catch (\mysqli_sql_exception $ex) {
-            $this->log($ex->__toString());
+            error_log($ex->__toString());
         } finally {
             return $this;
         }
